@@ -1,3 +1,4 @@
+import about_img from "./about_img.png";
 import add_icon from "./add_icon.svg";
 import apple_earphone_image from "./apple_earphone_image.png";
 import arrow_icon from "./arrow_icon.svg";
@@ -49,6 +50,7 @@ export const assets = {
   add_icon,
   order_icon,
   instagram_icon,
+  about_img,
   facebook_icon,
   twitter_icon,
   box_icon,

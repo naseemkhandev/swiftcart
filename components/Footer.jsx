@@ -59,7 +59,7 @@ const Footer = () => {
               <Link href={"tel:+92 3444170400"} target="_blank">
                 +92 3444170400
               </Link>
-              <Link Link href="mailto:devnaseemkhan@gmail.com" target="_blank">
+              <Link href="mailto:devnaseemkhan@gmail.com" target="_blank">
                 devnaseemkhan@gmail.com
               </Link>
             </div>

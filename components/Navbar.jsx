@@ -1,9 +1,8 @@
 "use client";
-import { assets, BagIcon, BoxIcon, CartIcon, HomeIcon } from "@/assets/assets";
+import { BagIcon, BoxIcon, CartIcon, HomeIcon } from "@/assets/assets";
 import { useAppContext } from "@/context/AppContext";
 import { useClerk, UserButton } from "@clerk/nextjs";
 import { UserRoundIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 const Navbar = () => {
@@ -24,7 +23,7 @@ const Navbar = () => {
         <Link href="/all-products" className="hover:text-gray-900 transition">
           Shop
         </Link>
-        <Link href="/" className="hover:text-gray-900 transition">
+        <Link href="/about" className="hover:text-gray-900 transition">
           About Us
         </Link>
         <Link href="/" className="hover:text-gray-900 transition">
@@ -112,7 +111,7 @@ const Navbar = () => {
             onClick={openSignIn}
             className="flex items-center gap-2 hover:text-gray-900 transition"
           >
-            <Image src={assets.user_icon} alt="user icon" />
+            <UserRoundIcon className="size-5" />
             Account
           </button>
         )}
