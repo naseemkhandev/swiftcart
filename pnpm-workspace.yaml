@@ -1,0 +1,5 @@
+onlyBuiltDependencies:
+  - '@clerk/shared'
+  - protobufjs
+  - sharp
+  - unrs-resolver
