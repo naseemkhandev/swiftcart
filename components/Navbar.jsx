@@ -2,6 +2,7 @@
 import { BagIcon, BoxIcon, CartIcon, HomeIcon } from "@/assets/assets";
 import { useAppContext } from "@/context/AppContext";
 import { useClerk, UserButton } from "@clerk/nextjs";
+import { HandbagIcon } from "lucide-react";
 import { TextAlignJustify } from "lucide-react";
 import { UserRoundIcon, Menu, X } from "lucide-react";
 import Link from "next/link";
@@ -49,6 +50,9 @@ const Navbar = () => {
       <ul className="hidden md:flex items-center gap-4 ">
         {user ? (
           <>
+            <Link href="/cart" className="hover:text-emerald-600 transition">
+              <HandbagIcon className="stroke-[1.5px] size-5 cursor-pointer mr-1" />
+            </Link>
             <UserButton>
               <UserButton.MenuItems>
                 <UserButton.Action
@@ -88,7 +92,9 @@ const Navbar = () => {
       {/* mobile navbar */}
       <div className="flex items-center md:hidden gap-3">
         {user ? (
-          <UserButton />
+          <>
+            <UserButton />
+          </>
         ) : (
           <button
             onClick={openSignIn}

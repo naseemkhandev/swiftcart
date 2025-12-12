@@ -1,12 +1,12 @@
 "use client";
-import React from "react";
+import Banner from "@/components/Banner";
+import FeaturedProduct from "@/components/FeaturedProduct";
+import Footer from "@/components/Footer";
 import HeaderSlider from "@/components/HeaderSlider";
 import HomeProducts from "@/components/HomeProducts";
-import Banner from "@/components/Banner";
-import NewsLetter from "@/components/NewsLetter";
-import FeaturedProduct from "@/components/FeaturedProduct";
+import LatestProducts from "@/components/LatestProducts";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import NewsLetter from "@/components/NewsLetter";
 import WhyChooseUs from "@/components/WhyChooseUs";
 
 const Home = () => {
@@ -17,6 +17,7 @@ const Home = () => {
         <HeaderSlider />
         <HomeProducts />
         <FeaturedProduct />
+        <LatestProducts />
         <Banner />
         <WhyChooseUs />
         <NewsLetter />
