@@ -9,8 +9,7 @@ import axios from "axios";
 const AddProduct = () => {
   const { getToken } = useAppContext();
 
-  //these are the state var.s where we're getting the field data
-  const [files, setFiles] = useState([]); //the uploaded images 'll get stored in this files array
+  const [files, setFiles] = useState([]);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("Earphone");
@@ -65,7 +64,7 @@ const AddProduct = () => {
           <p className="text-base font-medium">Product Image</p>
           <div className="flex flex-wrap items-center gap-3 mt-2">
             {[...Array(4)].map((_, index) => (
-              <label key={index} htmlFor={`image${index}`}>
+              <label key={index} htmlFor={`image${index}`} className="bg-gray-100">
                 <input
                   onChange={(e) => {
                     const updatedFiles = [...files];
@@ -78,7 +77,7 @@ const AddProduct = () => {
                 />
                 <Image
                   key={index}
-                  className="max-w-24 cursor-pointer"
+                  className="max-w-24 aspect-square object-scale-down cursor-pointer"
                   src={
                     files[index]
                       ? URL.createObjectURL(files[index])
