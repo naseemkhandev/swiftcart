@@ -1,6 +1,6 @@
 "use client";
 import { assets } from "@/assets/assets";
-import Loading from "@/components/Loading";
+import OrdersSkeleton from "@/components/skeleton/seller/OrdersSkeleton";
 import { useAppContext } from "@/context/AppContext";
 import axios from "axios";
 import Image from "next/image";
@@ -43,7 +43,7 @@ const Orders = () => {
   return (
     <div className="flex-1 grow overflow-auto flex flex-col justify-between text-sm">
       {loading ? (
-        <Loading />
+        <OrdersSkeleton />
       ) : (
         <div className="md:p-10 p-4 space-y-5">
           <h2 className="text-lg font-medium">Orders</h2>

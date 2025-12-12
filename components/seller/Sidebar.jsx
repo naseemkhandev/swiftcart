@@ -17,7 +17,7 @@ const SideBar = () => {
   ];
 
   return (
-    <div className="md:w-64 w-16 border-r max-w-16 md:max-w-64 grow text-base border-gray-300 py-2 flex flex-col">
+    <div className="md:w-64 w-16 border-r max-w-16 md:max-w-64 grow text-base border-gray-200/80 py-2 flex flex-col">
       {menuItems.map((item) => {
         const isActive = pathname === item.path;
 

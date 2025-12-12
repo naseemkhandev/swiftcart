@@ -1,8 +1,9 @@
 "use client";
 import { assets } from "@/assets/assets";
-import Loading from "@/components/Loading";
+import ProductListSkeleton from "@/components/skeleton/seller/ProductListSkeleton";
 import { useAppContext } from "@/context/AppContext";
 import axios from "axios";
+import { HandbagIcon } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -40,7 +41,7 @@ const ProductList = () => {
   return (
     <div className="flex-1 grow overflow-auto flex flex-col justify-between">
       {loading ? (
-        <Loading />
+        <ProductListSkeleton />
       ) : (
         <div className="w-full md:p-10 p-4">
           <h2 className="pb-4 text-lg font-medium">All Product</h2>
@@ -96,6 +97,13 @@ const ProductList = () => {
                 ))}
               </tbody>
             </table>
+
+            {products.length === 0 && (
+              <div className="flex flex-col items-center justify-center py-10 gap-4 border-t w-full">
+                <HandbagIcon className="size-10 stroke-1" />
+                <p className="text-gray-700">No products found.</p>
+              </div>
+            )}
           </div>
         </div>
       )}

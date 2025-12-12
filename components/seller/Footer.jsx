@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <div className="flex md:flex-row flex-col-reverse items-center justify-between text-left w-full px-10">
+    <div className="flex md:flex-row flex-col-reverse items-center justify-between text-left w-full px-10 border-t">
       <div className="flex items-center gap-4">
         <Link href="/" className="cursor-pointer">
           <h2 className="font-semibold text-2xl select-none">
