@@ -5,7 +5,7 @@ const MyOrdersSkeleton = () => {
         <div className="h-3 w-32 bg-gray-200 rounded-full mb-1 mt-6 animate-pulse"></div>
         <div className="h-3 w-64 bg-gray-200 rounded-full animate-pulse"></div>
       </div>
-      <div className="max-w-5xl border-t border-gray-300 text-sm">
+      <div className="border-t border-gray-300 text-sm">
         {[...Array(3)].map((_, index) => (
           <div
             key={index}

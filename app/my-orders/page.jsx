@@ -51,7 +51,7 @@ const MyOrders = () => {
           ) : (
             <>
               <h2 className="text-lg font-medium mt-6">My Orders</h2>
-              <div className="max-w-5xl border-t border-gray-300 text-sm">
+              <div className="border-t border-gray-300 text-sm">
                 {orders.map((order, index) => (
                   <div
                     key={index}
