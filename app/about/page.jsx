@@ -82,7 +82,7 @@ const AboutPage = () => {
 
           <div className="flex-[1] w-full flex flex-col lg:flex-row">
             <div className="border px-5 py-12 md:px-12">
-              <VerifiedIcon className="size-16 stroke-1 text-primary-normal text-center mx-auto mb-3" />
+              <VerifiedIcon className="size-16 text-emerald-600 stroke-1 text-emerald-600 text-center mx-auto mb-3" />
               <h2 className="text-lg font-semibold text-center">Expertise:</h2>
               <p className="text-base text-center mt-2">
                 We have been in the industry for over 10 years and have helped
@@ -94,7 +94,7 @@ const AboutPage = () => {
             </div>
 
             <div className="border border-y-0 lg:border-y lg:border-x-0 p-10">
-              <ShieldCheckIcon className="size-16 stroke-1 text-primary-normal text-center mx-auto mb-3" />
+              <ShieldCheckIcon className="size-16 text-emerald-600 stroke-1 text-emerald-600 text-center mx-auto mb-3" />
 
               <h2 className="text-lg font-semibold text-center">Quality:</h2>
               <p className="text-base text-center mt-2">
@@ -107,7 +107,7 @@ const AboutPage = () => {
             </div>
 
             <div className="border p-12">
-              <HeadsetIcon className="size-16 stroke-1 text-primary-normal text-center mx-auto mb-3" />
+              <HeadsetIcon className="size-16 text-emerald-600 stroke-1 text-emerald-600 text-center mx-auto mb-3" />
               <h2 className="text-lg font-semibold text-center">
                 Customer Service:
               </h2>

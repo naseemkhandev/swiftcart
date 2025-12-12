@@ -42,6 +42,7 @@ import sony_airbuds_image from "./sony_airbuds_image.png";
 import star_dull_icon from "./star_dull_icon.svg";
 import star_icon from "./star_icon.svg";
 import twitter_icon from "./twitter_icon.svg";
+import contact_img from "./contact_img.png";
 import upload_area from "./upload_area.png";
 import venu_watch_image from "./venu_watch_image.png";
 
@@ -51,6 +52,7 @@ export const assets = {
   order_icon,
   instagram_icon,
   about_img,
+  contact_img,
   facebook_icon,
   twitter_icon,
   box_icon,
