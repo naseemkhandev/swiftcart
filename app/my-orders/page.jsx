@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import MyOrdersSkeleton from "@/components/skeleton/MyOrdersSkeleton";
 import { useAppContext } from "@/context/AppContext";
 import axios from "axios";
+import { PackageOpen } from "lucide-react";
 import { HandbagIcon } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -105,12 +106,16 @@ const MyOrders = () => {
                 ))}
 
                 {orders.length === 0 && (
-                  <div className="flex flex-col items-center justify-center py-20 space-y-1">
-                    <HandbagIcon className="w-12 h-12 stroke-1 mb-3" />
-                    <h2 className="text-lg font-medium">No Orders Found</h2>
-                    <p className="text-gray-500">
-                      You have not placed any orders yet.
-                    </p>
+                  <div className="flex-1 flex items-center justify-center">
+                    <div className="flex flex-col items-center justify-center py-20 space-y-1">
+                      <PackageOpen className="w-16 h-16 stroke-1 mb-3" />
+                      <h2 className="text-lg font-medium text-gray-700">
+                        No orders yet
+                      </h2>
+                      <p className="text-sm text-gray-500">
+                        Your orders will appear here once you make purchases
+                      </p>
+                    </div>
                   </div>
                 )}
               </div>

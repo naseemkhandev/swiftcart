@@ -6,6 +6,7 @@ import axios from "axios";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { PackageOpen } from "lucide-react";
 
 const Orders = () => {
   const { currency, getToken, user } = useAppContext();
@@ -44,10 +45,20 @@ const Orders = () => {
     <div className="flex-1 grow overflow-auto flex flex-col justify-between text-sm">
       {loading ? (
         <OrdersSkeleton />
+      ) : orders.length === 0 ? (
+        <div className="flex-1 flex items-center justify-center">
+          <div className="flex flex-col items-center justify-center py-20 space-y-1">
+            <PackageOpen className="w-16 h-16 stroke-1 mb-3" />
+            <h2 className="text-lg font-medium text-gray-700">No orders yet</h2>
+            <p className="text-sm text-gray-500">
+              Your orders will appear here once customers make purchases
+            </p>
+          </div>
+        </div>
       ) : (
         <div className="md:p-10 p-4 space-y-5">
           <h2 className="text-lg font-medium">Orders</h2>
-          <div className="max-w-4xl rounded-md">
+          <div className="rounded-md">
             {orders.map((order, index) => (
               <div
                 key={index}

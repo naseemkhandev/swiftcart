@@ -15,6 +15,8 @@ const AddProduct = () => {
   const [category, setCategory] = useState("Earphone");
   const [price, setPrice] = useState("");
   const [offerPrice, setOfferPrice] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,6 +35,7 @@ const AddProduct = () => {
     }
 
     try {
+      setIsLoading(true);
       console.log("Sending request...");
       const token = await getToken();
       const { data } = await axios.post("/api/product/add", formData, {
@@ -54,6 +57,8 @@ const AddProduct = () => {
     } catch (error) {
       console.log("Error submitting form:", error);
       toast.error(error.message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -64,20 +69,35 @@ const AddProduct = () => {
           <p className="text-base font-medium">Product Image</p>
           <div className="flex flex-wrap items-center gap-3 mt-2">
             {[...Array(4)].map((_, index) => (
-              <label key={index} htmlFor={`image${index}`} className="bg-gray-100">
+              <label
+                key={index}
+                htmlFor={`image${index}`}
+                className={`bg-gray-100 ${
+                  isLoading || isUploadingImage
+                    ? "opacity-50 cursor-not-allowed"
+                    : ""
+                }`}
+              >
                 <input
                   onChange={(e) => {
+                    setIsUploadingImage(true);
                     const updatedFiles = [...files];
                     updatedFiles[index] = e.target.files[0];
                     setFiles(updatedFiles);
+                    setTimeout(() => setIsUploadingImage(false), 300);
                   }}
                   type="file"
                   id={`image${index}`}
                   hidden
+                  disabled={isLoading || isUploadingImage}
                 />
                 <Image
                   key={index}
-                  className="max-w-24 aspect-square object-scale-down cursor-pointer"
+                  className={`max-w-24 aspect-square object-scale-down ${
+                    isLoading || isUploadingImage
+                      ? "cursor-not-allowed"
+                      : "cursor-pointer"
+                  }`}
                   src={
                     files[index]
                       ? URL.createObjectURL(files[index])
@@ -99,10 +119,11 @@ const AddProduct = () => {
             id="product-name"
             type="text"
             placeholder="Type here"
-            className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40"
+            className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40 disabled:opacity-50 disabled:cursor-not-allowed"
             onChange={(e) => setName(e.target.value)}
             value={name}
             required
+            disabled={isLoading || isUploadingImage}
           />
         </div>
         <div className="flex flex-col gap-1 max-w-md">
@@ -115,11 +136,12 @@ const AddProduct = () => {
           <textarea
             id="product-description"
             rows={4}
-            className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40 resize-none"
+            className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40 resize-none disabled:opacity-50 disabled:cursor-not-allowed"
             placeholder="Type here"
             onChange={(e) => setDescription(e.target.value)}
             value={description}
             required
+            disabled={isLoading || isUploadingImage}
           ></textarea>
         </div>
         <div className="flex items-center gap-5 flex-wrap">
@@ -129,9 +151,10 @@ const AddProduct = () => {
             </label>
             <select
               id="category"
-              className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40"
+              className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40 disabled:opacity-50 disabled:cursor-not-allowed"
               onChange={(e) => setCategory(e.target.value)}
               defaultValue={category}
+              disabled={isLoading || isUploadingImage}
             >
               <option value="Earphone">Earphone</option>
               <option value="Headphone">Headphone</option>
@@ -150,10 +173,11 @@ const AddProduct = () => {
               id="product-price"
               type="number"
               placeholder="0"
-              className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40"
+              className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40 disabled:opacity-50 disabled:cursor-not-allowed"
               onChange={(e) => setPrice(e.target.value)}
               value={price}
               required
+              disabled={isLoading || isUploadingImage}
             />
           </div>
           <div className="flex flex-col gap-1 w-32">
@@ -164,18 +188,20 @@ const AddProduct = () => {
               id="offer-price"
               type="number"
               placeholder="0"
-              className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40"
+              className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40 disabled:opacity-50 disabled:cursor-not-allowed"
               onChange={(e) => setOfferPrice(e.target.value)}
               value={offerPrice}
               required
+              disabled={isLoading || isUploadingImage}
             />
           </div>
         </div>
         <button
           type="submit"
-          className="px-8 py-2.5 bg-emerald-600 text-white font-medium rounded"
+          className="px-8 py-2.5 bg-emerald-600 text-white font-medium rounded disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled={isLoading || isUploadingImage}
         >
-          ADD
+          {isLoading ? "Adding Product..." : "ADD"}
         </button>
       </form>
       {/* <Footer /> */}

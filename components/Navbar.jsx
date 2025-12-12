@@ -1,17 +1,29 @@
 "use client";
-import { BagIcon, BoxIcon, CartIcon, HomeIcon } from "@/assets/assets";
+import { BagIcon, BoxIcon, CartIcon } from "@/assets/assets";
 import { useAppContext } from "@/context/AppContext";
 import { useClerk, UserButton } from "@clerk/nextjs";
-import { HandbagIcon } from "lucide-react";
-import { TextAlignJustify } from "lucide-react";
-import { UserRoundIcon, Menu, X } from "lucide-react";
+import {
+  HandbagIcon,
+  Home,
+  LayoutDashboard,
+  TextAlignJustify,
+  UserRoundIcon,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 const Navbar = () => {
-  const { isSeller, router, user } = useAppContext();
+  const { isSeller, router, user, cartItems } = useAppContext();
   const { openSignIn } = useClerk();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const getCartCount = () => {
+    return Object.values(cartItems).reduce(
+      (total, quantity) => total + quantity,
+      0
+    );
+  };
 
   return (
     <nav className="flex items-center justify-between px-6 md:px-16 lg:px-32 py-4 border-b border-gray-200/60 text-gray-700">
@@ -36,28 +48,25 @@ const Navbar = () => {
         <Link href="/contact" className="hover:text-emerald-600 transition">
           Contact
         </Link>
-
-        {isSeller && (
-          <button
-            onClick={() => router.push("/seller")}
-            className="text-xs border px-4 py-1.5 rounded-full"
-          >
-            Seller Dashboard
-          </button>
-        )}
       </div>
 
       <ul className="hidden md:flex items-center gap-4 ">
         {user ? (
           <>
-            <Link href="/cart" className="hover:text-emerald-600 transition">
-              <HandbagIcon className="stroke-[1.5px] size-5 cursor-pointer mr-1" />
-            </Link>
             <UserButton>
               <UserButton.MenuItems>
+                {isSeller && (
+                  <UserButton.Action
+                    label="Dashboard"
+                    labelIcon={
+                      <LayoutDashboard className="size-5 stroke-[1.5px]" />
+                    }
+                    onClick={() => router.push("/seller")}
+                  />
+                )}
                 <UserButton.Action
                   label="Home"
-                  labelIcon={<HomeIcon />}
+                  labelIcon={<Home className="size-5 stroke-[1.5px]" />}
                   onClick={() => router.push("/")}
                 />
                 <UserButton.Action
@@ -77,6 +86,17 @@ const Navbar = () => {
                 />
               </UserButton.MenuItems>
             </UserButton>
+            <Link
+              href="/cart"
+              className="hover:text-emerald-600 transition relative"
+            >
+              <HandbagIcon className="stroke-[1.5px] size-5 cursor-pointer mr-1" />
+              {getCartCount() > 0 && (
+                <span className="absolute -top-2 -right-2 bg-emerald-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-medium">
+                  {getCartCount()}
+                </span>
+              )}
+            </Link>
           </>
         ) : (
           <button
@@ -119,6 +139,16 @@ const Navbar = () => {
       {isMenuOpen && (
         <div className="absolute top-[73px] left-0 right-0 bg-white border-b border-gray-200 shadow-lg md:hidden z-50">
           <div className="flex flex-col px-6 pb-4 pt-2 gap-1">
+            {user && isSeller && (
+              <Link
+                href="/seller"
+                onClick={() => setIsMenuOpen(false)}
+                className="hover:text-emerald-600 transition py-2"
+              >
+                Dashboard
+              </Link>
+            )}
+
             <Link
               href="/"
               onClick={() => setIsMenuOpen(false)}
@@ -164,17 +194,6 @@ const Navbar = () => {
                   My Orders
                 </Link>
               </>
-            )}
-            {isSeller && (
-              <button
-                onClick={() => {
-                  router.push("/seller");
-                  setIsMenuOpen(false);
-                }}
-                className="text-sm border px-4 py-2 rounded-full hover:bg-gray-50 transition text-left"
-              >
-                Seller Dashboard
-              </button>
             )}
           </div>
         </div>
