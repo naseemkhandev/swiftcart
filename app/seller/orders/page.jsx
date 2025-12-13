@@ -58,20 +58,20 @@ const Orders = () => {
       ) : (
         <div className="md:p-10 p-4 space-y-5">
           <h2 className="text-lg font-medium">Orders</h2>
-          <div className="rounded-md">
+          <div className="rounded-md border-t">
             {orders.map((order, index) => (
               <div
                 key={index}
-                className="flex flex-col md:flex-row gap-5 justify-between p-5 border-t border-gray-300"
+                className="flex flex-col md:items-center md:flex-row gap-5 justify-between py-5 border-b"
               >
-                <div className="flex-1 flex gap-5 max-w-80">
+                <div className="flex-1 flex sm:items-center max-sm:flex-col gap-5 max-w-80">
                   <Image
                     className="max-w-16 max-h-16 object-cover"
                     src={assets.box_icon}
                     alt="box_icon"
                   />
                   <p className="flex flex-col gap-3">
-                    <span className="font-medium">
+                    <span className="font-medium text-base line-clamp-2">
                       {order.items
                         .map(
                           (item) => item.product.name + ` x ${item.quantity}`
@@ -81,22 +81,22 @@ const Orders = () => {
                     <span>Items : {order.items.length}</span>
                   </p>
                 </div>
-                <div>
-                  <p>
-                    <span className="font-medium">
-                      {order.address.fullName}
+                <div className="flex items-center max-w-72 w-full">
+                  <p className="text-left w-full">
+                    <span className="font-medium line-clamp-1">
+                      {order.address.firstName} {order.address.lastName}
                     </span>
-                    <br />
-                    <span>{order.address.area}</span>
-                    <br />
-                    <span>{`${order.address.city}, ${order.address.state}`}</span>
-                    <br />
-                    <span>{order.address.phoneNumber}</span>
+                    <span className="line-clamp-1">{order.address.street}</span>
+                    <span className="line-clamp-1">
+                      {`${order.address.city}, ${order.address.state}`}
+                    </span>
+                    <span className="line-clamp-1">{order.address.phone}</span>
+                    <span className="line-clamp-1">{order.address.email}</span>
                   </p>
                 </div>
-                <p className="font-medium my-auto">
+                <p className="font-medium">
                   {currency}
-                  {order.amount}
+                  {order.amount?.toFixed(2)}
                 </p>
                 <div>
                   <p className="flex flex-col">
@@ -104,7 +104,13 @@ const Orders = () => {
                     <span>
                       Date : {new Date(order.date).toLocaleDateString()}
                     </span>
-                    <span>Payment : Pending</span>
+                    <span
+                      className={
+                        order.payment ? "text-green-600" : "text-red-600"
+                      }
+                    >
+                      Payment : {order.payment ? "Completed" : "Pending"}
+                    </span>
                   </p>
                 </div>
               </div>

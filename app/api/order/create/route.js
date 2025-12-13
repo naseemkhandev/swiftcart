@@ -10,7 +10,7 @@ export async function POST(request) {
     await connectDB();
 
     const req = await request.json();
-    const { address, items } = req;
+    const { address, items, paymentMethod } = req;
 
     const { userId } = getAuth(request);
     if (!userId) {
@@ -47,6 +47,8 @@ export async function POST(request) {
       amount: amount + Math.floor(amount * 0.02),
       date: Date.now(),
       status: "Order Placed",
+      paymentMethod: paymentMethod || "COD",
+      payment: paymentMethod === "COD" ? false : false, // false until payment is received
     });
 
     // Clear user's cart

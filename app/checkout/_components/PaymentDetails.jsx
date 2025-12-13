@@ -3,25 +3,96 @@ import { assets } from "@/assets/assets";
 import Title from "@/components/Title";
 import { useAppContext } from "@/context/AppContext";
 import { Loader2, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import PaymentCard from "./PaymentCard";
 import axios from "axios";
 
 const PaymentDetails = () => {
-  const { cartItems, getCartAmount, getToken, router } = useAppContext();
+  const { cartItems, getCartAmount, getToken, user } = useAppContext();
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
+  const [isLoadingAddress, setIsLoadingAddress] = useState(true);
+  const [isSavingAddress, setIsSavingAddress] = useState(false);
+  const [saveAddress, setSaveAddress] = useState(false);
+  const [savedAddressData, setSavedAddressData] = useState(null);
+  const initialState = {
+    firstName: user?.firstName || "",
+    lastName: user?.lastName || "",
+    email: user?.primaryEmailAddress?.emailAddress || "",
     street: "",
     city: "",
     state: "",
     zipcode: "",
     phone: "",
     paymentMethod: "COD",
-  });
+  };
+  const [formData, setFormData] = useState(initialState);
+
+  // Check if current form data matches saved address
+  const isAddressSame = () => {
+    if (!savedAddressData) return false;
+
+    return (
+      formData.firstName === savedAddressData.firstName &&
+      formData.lastName === savedAddressData.lastName &&
+      formData.email === savedAddressData.email &&
+      formData.street === savedAddressData.street &&
+      formData.city === savedAddressData.city &&
+      formData.state === savedAddressData.state &&
+      formData.zipcode === savedAddressData.zipcode &&
+      formData.phone === savedAddressData.phone
+    );
+  };
+
+  // Fetch saved address on component mount
+  useEffect(() => {
+    fetchSavedAddress();
+  }, []);
+
+  const fetchSavedAddress = async () => {
+    try {
+      const token = await getToken();
+      const { data } = await axios.get("/api/user/get-address", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (data.success && data.addresses && data.addresses.length > 0) {
+        // Get the most recent address
+        const savedAddress = data.addresses[data.addresses.length - 1];
+        const addressData = {
+          firstName: savedAddress.firstName || "",
+          lastName: savedAddress.lastName || "",
+          email: savedAddress.email || "",
+          street: savedAddress.street || "",
+          city: savedAddress.city || "",
+          state: savedAddress.state || "",
+          zipcode: savedAddress.zipcode || "",
+          phone: savedAddress.phone || "",
+        };
+
+        setSavedAddressData(addressData);
+        setFormData({
+          ...addressData,
+          paymentMethod: "COD",
+        });
+        setSaveAddress(true);
+      }
+    } catch (error) {
+      console.error("Error fetching address:", error);
+    } finally {
+      setIsLoadingAddress(false);
+    }
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
   const validateForm = () => {
     const requiredFields = [
@@ -36,7 +107,7 @@ const PaymentDetails = () => {
     ];
 
     for (const field of requiredFields) {
-      if (!formData.delivery.address[field]) {
+      if (!formData[field]) {
         toast.error("Please fill all the fields.");
         return false;
       }
@@ -53,18 +124,91 @@ const PaymentDetails = () => {
       toast.error("Your cart is empty");
       return;
     }
-  };
 
-  const handleAddAddress = async (e) => {
-    e.preventDefault();
-    if (!validateForm()) return;
+    setIsPlacingOrder(true);
+    const loading = toast.loading("Placing your order...");
 
     try {
       const token = await getToken();
 
+      // Prepare address data
+      const addressData = {
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        street: formData.street,
+        city: formData.city,
+        state: formData.state,
+        zipcode: formData.zipcode,
+        phone: formData.phone,
+      };
+
+      // Prepare order items
+      const orderItems = Object.keys(cartItems)
+        .filter((key) => cartItems[key] > 0)
+        .map((productId) => ({
+          product: productId,
+          quantity: cartItems[productId],
+        }));
+
+      if (formData.paymentMethod === "COD") {
+        // Handle Cash on Delivery
+        const { data } = await axios.post(
+          "/api/order/create",
+          {
+            address: addressData,
+            items: orderItems,
+            paymentMethod: "COD",
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (data.success) {
+          toast.success("Order placed successfully!");
+          // Redirect to order placed page
+          window.location.href = "/order-placed";
+        } else {
+          toast.error(data.message || "Failed to place order");
+        }
+      } else if (formData.paymentMethod === "stripe") {
+        // Handle Stripe payment
+        toast.error("Stripe payment is not yet implemented");
+      }
+    } catch (error) {
+      console.error("Error placing order:", error);
+      toast.error(error.message || "Failed to place order");
+    } finally {
+      setIsPlacingOrder(false);
+      toast.dismiss(loading);
+    }
+  };
+
+  const handleAddAddress = async () => {
+    if (!validateForm()) return;
+
+    setIsSavingAddress(true);
+    const loading = toast.loading("Saving address...");
+    try {
+      const token = await getToken();
+
+      const addressData = {
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        street: formData.street,
+        city: formData.city,
+        state: formData.state,
+        zipcode: formData.zipcode,
+        phone: formData.phone,
+      };
+
       const { data } = await axios.post(
         "/api/user/add-address",
-        { address },
+        { address: addressData },
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -73,16 +217,37 @@ const PaymentDetails = () => {
       );
 
       if (data.success) {
-        toast.success("Address Successfully Added");
-        setAddress(initialAddressState);
-        router.push("/cart");
+        toast.success("Address saved successfully!");
+        // Update saved address data to match current form
+        setSavedAddressData(addressData);
       } else {
-        toast.error(data.message || "Failed to add address");
+        toast.error(data.message || "Failed to save address");
+        setSaveAddress(false);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.message || "Error saving address");
+      setSaveAddress(false);
+    } finally {
+      setIsSavingAddress(false);
+      toast.dismiss(loading);
     }
   };
+
+  if (isLoadingAddress) {
+    return (
+      <div className="w-full flex-grow flex flex-col gap-2 md:gap-3 h-full lg:border-l lg:pl-10 lg:mt-0">
+        <Title
+          text1="Payment"
+          text2="Details"
+          desc="Fill in your payment details to complete the order process."
+          className="!text-left"
+        />
+        <div className="bg-white rounded-lg flex-grow flex items-center justify-center">
+          <Loader2 className="size-8 animate-spin text-emerald-600" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full flex-grow flex flex-col gap-2 md:gap-3 h-full lg:border-l lg:pl-10 lg:mt-0">
@@ -107,7 +272,10 @@ const PaymentDetails = () => {
               type="text"
               placeholder="Enter your first name"
               name="firstName"
-              className="border border-gray-300 p-3 outline-none capitalize w-full rounded"
+              value={formData.firstName}
+              onChange={handleInputChange}
+              disabled={isSavingAddress || isPlacingOrder}
+              className="border border-gray-300 p-3 outline-none capitalize w-full rounded disabled:bg-gray-100 disabled:cursor-not-allowed"
             />
           </div>
 
@@ -123,7 +291,10 @@ const PaymentDetails = () => {
               type="text"
               placeholder="Enter your last name"
               name="lastName"
-              className="border border-gray-300 p-3 outline-none capitalize w-full rounded"
+              value={formData.lastName}
+              onChange={handleInputChange}
+              disabled={isSavingAddress || isPlacingOrder}
+              className="border border-gray-300 p-3 outline-none capitalize w-full rounded disabled:bg-gray-100 disabled:cursor-not-allowed"
             />
           </div>
         </div>
@@ -140,7 +311,10 @@ const PaymentDetails = () => {
             type="email"
             placeholder="Enter your email address"
             name="email"
-            className="border border-gray-300 p-3 outline-none w-full rounded"
+            value={formData.email}
+            onChange={handleInputChange}
+            disabled={isSavingAddress || isPlacingOrder}
+            className="border border-gray-300 p-3 outline-none w-full rounded disabled:bg-gray-100 disabled:cursor-not-allowed"
           />
         </div>
         <div>
@@ -155,7 +329,10 @@ const PaymentDetails = () => {
             type="text"
             placeholder="Enter your street address"
             name="street"
-            className="border border-gray-300 p-3 outline-none capitalize w-full rounded"
+            value={formData.street}
+            onChange={handleInputChange}
+            disabled={isSavingAddress || isPlacingOrder}
+            className="border border-gray-300 p-3 outline-none capitalize w-full rounded disabled:bg-gray-100 disabled:cursor-not-allowed"
           />
         </div>
 
@@ -172,7 +349,10 @@ const PaymentDetails = () => {
               type="text"
               placeholder="Enter your city name"
               name="city"
-              className="border border-gray-300 p-3 outline-none capitalize w-full rounded"
+              value={formData.city}
+              onChange={handleInputChange}
+              disabled={isSavingAddress || isPlacingOrder}
+              className="border border-gray-300 p-3 outline-none capitalize w-full rounded disabled:bg-gray-100 disabled:cursor-not-allowed"
             />
           </div>
 
@@ -188,7 +368,10 @@ const PaymentDetails = () => {
               type="text"
               placeholder="Enter your state"
               name="state"
-              className="border border-gray-300 p-3 outline-none capitalize w-full rounded"
+              value={formData.state}
+              onChange={handleInputChange}
+              disabled={isSavingAddress || isPlacingOrder}
+              className="border border-gray-300 p-3 outline-none capitalize w-full rounded disabled:bg-gray-100 disabled:cursor-not-allowed"
             />
           </div>
         </div>
@@ -205,7 +388,10 @@ const PaymentDetails = () => {
             type="number"
             placeholder="Enter your zipcode"
             name="zipcode"
-            className="border border-gray-300 p-3 outline-none capitalize w-full rounded"
+            value={formData.zipcode}
+            onChange={handleInputChange}
+            disabled={isSavingAddress || isPlacingOrder}
+            className="border border-gray-300 p-3 outline-none capitalize w-full rounded disabled:bg-gray-100 disabled:cursor-not-allowed"
           />
         </div>
         <div>
@@ -220,20 +406,45 @@ const PaymentDetails = () => {
             type="tel"
             placeholder="Enter your phone"
             name="phone"
-            className="border border-gray-300 p-3 outline-none w-full rounded"
+            value={formData.phone}
+            onChange={handleInputChange}
+            disabled={isSavingAddress || isPlacingOrder}
+            className="border border-gray-300 p-3 outline-none w-full rounded disabled:bg-gray-100 disabled:cursor-not-allowed"
           />
         </div>
 
-        <label
-          className="inline-flex items-center cursor-pointer select-none"
-          onClick={handleAddAddress}
-        >
-          <input
-            type="checkbox"
-            className="form-checkbox h-5 w-5 text-emerald-600"
-          />
+        <label className="inline-flex items-center cursor-pointer select-none">
+          <div className="relative flex items-center">
+            <input
+              type="checkbox"
+              checked={saveAddress}
+              disabled={
+                isSavingAddress ||
+                isPlacingOrder ||
+                (saveAddress && isAddressSame())
+              }
+              onChange={async (e) => {
+                const isChecked = e.target.checked;
+                setSaveAddress(isChecked);
+
+                if (isChecked) {
+                  await handleAddAddress();
+                }
+              }}
+              className="form-checkbox h-5 w-5 text-emerald-600 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+            />
+            {isSavingAddress && (
+              <Loader2 className="absolute -right-7 top-0 size-5 animate-spin text-emerald-600" />
+            )}
+          </div>
           <span className="ml-2 text-sm 2xl:text-base text-gray-600">
             Save this address for future orders
+            {isSavingAddress && (
+              <span className="ml-1 text-emerald-600">(Saving...)</span>
+            )}
+            {saveAddress && isAddressSame() && !isSavingAddress && (
+              <span className="ml-1 text-gray-500">(Already saved)</span>
+            )}
           </span>
         </label>
 
