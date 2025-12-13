@@ -48,6 +48,17 @@ const Navbar = () => {
         <Link href="/contact" className="hover:text-emerald-600 transition">
           Contact
         </Link>
+        <div className="relative w-fit">
+          <p className="absolute bg-emerald-600 text-white text-[10px] px-1.5 py-0.5 rounded-full -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">
+            Only for showcase
+          </p>
+          <button
+            onClick={() => router.push("/seller")}
+            className="text-xs border px-4 py-1.5 rounded-full"
+          >
+            Seller Dashboard
+          </button>
+        </div>
       </div>
 
       <ul className="hidden md:flex items-center gap-4 ">
@@ -111,6 +122,18 @@ const Navbar = () => {
 
       {/* mobile navbar */}
       <div className="flex items-center md:hidden gap-3">
+        <div className="relative w-fit">
+          <p className="absolute bg-emerald-600 text-white text-[6px] px-1.5 py-0.5 rounded-full -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
+            Only for showcase
+          </p>
+          <button
+            onClick={() => router.push("/seller")}
+            className="text-xs border px-4 py-1.5 rounded-full"
+          >
+            Dashboard
+          </button>
+        </div>
+
         {user ? (
           <>
             <UserButton />

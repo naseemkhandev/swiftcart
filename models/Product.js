@@ -1,7 +1,5 @@
 import mongoose from "mongoose";
 
-//now we'll create a var. where we store the product schema
-
 const productSchema = new mongoose.Schema({
   userId: { type: String, required: true, ref: "user" },
   name: { type: String, required: true },

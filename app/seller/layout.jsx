@@ -7,13 +7,13 @@ import React from "react";
 import { useRouter } from "next/navigation";
 
 const Layout = ({ children }) => {
-  const { isSeller } = useAppContext();
-  const router = useRouter();
+  // const { isSeller } = useAppContext();
+  // const router = useRouter();
 
-  if (!isSeller) {
-    router.push("/");
-    return null;
-  }
+  // if (!isSeller) {
+  //   router.push("/");
+  //   return null;
+  // }
 
   return (
     <div className="flex flex-col h-screen">
