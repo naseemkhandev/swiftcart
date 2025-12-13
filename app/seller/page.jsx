@@ -7,7 +7,7 @@ import toast from "react-hot-toast";
 import axios from "axios";
 
 const AddProduct = () => {
-  const { getToken } = useAppContext();
+  const { getToken, user } = useAppContext();
 
   const [files, setFiles] = useState([]);
   const [name, setName] = useState("");
@@ -20,10 +20,17 @@ const AddProduct = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form submitted");
+
+    if (
+      process.env.NEXT_PUBLIC_DEMO_PREVIEW_MODE === "true" &&
+      user?.primaryEmailAddress?.emailAddress !==
+        process.env.NEXT_PUBLIC_ADMIN_EMAIL
+    ) {
+      toast.error("This action is disabled in Demo Account");
+      return;
+    }
 
     const formData = new FormData();
-
     formData.append("name", name);
     formData.append("description", description);
     formData.append("category", category);
@@ -204,7 +211,6 @@ const AddProduct = () => {
           {isLoading ? "Adding Product..." : "ADD"}
         </button>
       </form>
-      {/* <Footer /> */}
     </div>
   );
 };

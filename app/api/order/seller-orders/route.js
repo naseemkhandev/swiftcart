@@ -9,11 +9,11 @@ export async function GET(request) {
   try {
     const { userId } = getAuth(request);
 
-    const isSeller = await authSeller(userId);
+    // const isSeller = await authSeller(userId);
 
-    if (!isSeller) {
-      return NextResponse.json({ success: false, message: "Not Authorized" });
-    }
+    // if (!isSeller) {
+    //   return NextResponse.json({ success: false, message: "Not Authorized" });
+    // }
 
     await connectDB();
 

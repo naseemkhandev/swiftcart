@@ -6,8 +6,6 @@ import { useAppContext } from "@/context/AppContext";
 const ProductCard = ({ product }) => {
   const { currency, router } = useAppContext();
 
-  console.log(product);
-
   return (
     <div
       onClick={() => {

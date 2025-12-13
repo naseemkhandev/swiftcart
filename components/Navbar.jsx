@@ -64,7 +64,18 @@ const Navbar = () => {
       <ul className="hidden md:flex items-center gap-4 ">
         {user ? (
           <>
-            <UserButton>
+            <Link
+              href="/cart"
+              className="hover:text-emerald-600 transition relative"
+            >
+              <HandbagIcon className="stroke-[1.5px] size-5 cursor-pointer mr-1" />
+              {getCartCount() > 0 && (
+                <span className="absolute -top-2 -right-2 bg-emerald-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-medium">
+                  {getCartCount()}
+                </span>
+              )}
+            </Link>
+            <UserButton manageUserProfile={false}>
               <UserButton.MenuItems>
                 {isSeller && (
                   <UserButton.Action
@@ -97,17 +108,6 @@ const Navbar = () => {
                 />
               </UserButton.MenuItems>
             </UserButton>
-            <Link
-              href="/cart"
-              className="hover:text-emerald-600 transition relative"
-            >
-              <HandbagIcon className="stroke-[1.5px] size-5 cursor-pointer mr-1" />
-              {getCartCount() > 0 && (
-                <span className="absolute -top-2 -right-2 bg-emerald-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-medium">
-                  {getCartCount()}
-                </span>
-              )}
-            </Link>
           </>
         ) : (
           <button

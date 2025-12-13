@@ -5,8 +5,8 @@ const OrdersSkeleton = () => {
         <div className="h-3 w-32 bg-gray-200 rounded-full mb-1 animate-pulse"></div>
         <div className="h-3 w-64 bg-gray-200 rounded-full animate-pulse"></div>
       </div>
-      <div className="max-w-4xl rounded-md">
-        {[...Array(3)].map((_, index) => (
+      <div className="rounded-md">
+        {[...Array(5)].map((_, index) => (
           <div
             key={index}
             className="flex flex-col md:flex-row gap-5 justify-between p-5 border-t border-gray-300"
