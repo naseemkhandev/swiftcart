@@ -6,6 +6,7 @@ import { HandbagIcon } from "lucide-react";
 
 const HomeProducts = () => {
   const { products, loading, router } = useAppContext();
+  const popularProducts = products ? products.slice(0, 10) : [];
 
   return (
     <div className="flex flex-col items-center pt-14">
@@ -14,10 +15,10 @@ const HomeProducts = () => {
           <p className="text-2xl font-medium text-left w-full">
             Popular products
           </p>
-          {products && products.length > 0 ? (
+          {popularProducts && popularProducts.length > 0 ? (
             <>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 flex-col items-center gap-6 mt-6 pb-14 w-full">
-                {products.map((product, index) => (
+                {popularProducts.map((product, index) => (
                   <ProductCard key={index} product={product} />
                 ))}
               </div>

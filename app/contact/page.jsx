@@ -83,7 +83,7 @@ const ContactUs = () => {
                 </Link>
               </div>
 
-              <SocialLinks additionalClasses="border rounded-full text-3xl p-1 hover:!text-white hover:bg-emerald-600" />
+              <SocialLinks />
             </div>
           </div>
 

@@ -2,6 +2,7 @@ import React from "react";
 import { assets } from "@/assets/assets";
 import Image from "next/image";
 import Link from "next/link";
+import SocialLinks from "./SocialLinks";
 
 const Footer = () => {
   return (
@@ -55,7 +56,7 @@ const Footer = () => {
         <div className="w-1/2 flex items-start justify-start md:justify-center">
           <div>
             <h2 className="font-medium text-gray-900 mb-5">Get in touch</h2>
-            <div className="text-sm space-y-2 flex flex-col">
+            <div className="text-sm space-y-2 flex flex-col mb-3">
               <Link href={"tel:+92 3444170400"} target="_blank">
                 +92 3444170400
               </Link>
@@ -63,6 +64,7 @@ const Footer = () => {
                 devnaseemkhan@gmail.com
               </Link>
             </div>
+            <SocialLinks />
           </div>
         </div>
       </div>
