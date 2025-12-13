@@ -7,14 +7,14 @@ import { useAppContext } from "@/context/AppContext";
 import { HandbagIcon } from "lucide-react";
 
 const AllProducts = () => {
-  const { products } = useAppContext();
+  const { products, loading } = useAppContext();
 
   return (
     <div className="min-h-screen h-full flex flex-col">
       <Navbar />
-      {products ? (
+      {!loading ? (
         <div className="flex flex-col items-start px-6 md:px-16 lg:px-32 grow">
-          {products.length > 0 && (
+          {products && products.length > 0 && (
             <>
               <div className="flex flex-col items-end pt-12">
                 <p className="text-2xl font-medium">All products</p>
@@ -27,7 +27,7 @@ const AllProducts = () => {
               </div>
             </>
           )}
-          {products.length === 0 && (
+          {(!products || products.length === 0) && (
             <div className="flex flex-col items-center justify-center space-y-1 grow h-full w-full py-10">
               <HandbagIcon className="w-12 h-12 stroke-1 mb-3" />
               <h2 className="text-lg font-medium">

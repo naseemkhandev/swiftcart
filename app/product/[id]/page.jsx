@@ -12,19 +12,21 @@ import { useEffect, useState } from "react";
 const Product = () => {
   const { id } = useParams();
 
-  const { products, router, addToCart } = useAppContext();
+  const { products, loading, router, addToCart } = useAppContext();
 
   const [mainImage, setMainImage] = useState(null);
   const [productData, setProductData] = useState(null);
 
   const fetchProductData = async () => {
-    const product = products.find((product) => product._id === id);
-    setProductData(product);
+    if (products && products.length > 0) {
+      const product = products.find((product) => product._id === id);
+      setProductData(product);
+    }
   };
 
   useEffect(() => {
     fetchProductData();
-  }, [id, products.length]);
+  }, [id, products]);
 
   return (
     <div>
@@ -33,7 +35,7 @@ const Product = () => {
         <div className="px-6 md:px-16 lg:px-32 pt-14 space-y-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
             <div className="px-5 lg:px-16 xl:px-20">
-              <div className="rounded-lg overflow-hidden bg-gray-500/10 mb-4">
+              <div className="rounded-lg overflow-hidden bg-gray-500/10 mb-4 p-4">
                 <Image
                   src={mainImage || productData?.image[0]}
                   alt="alt"
@@ -48,7 +50,7 @@ const Product = () => {
                   <div
                     key={index}
                     onClick={() => setMainImage(image)}
-                    className="cursor-pointer rounded-lg overflow-hidden bg-gray-500/10"
+                    className="cursor-pointer rounded-lg overflow-hidden bg-gray-500/10 p-2"
                   >
                     <Image
                       src={image}
@@ -153,7 +155,7 @@ const Product = () => {
               <div className="w-28 h-0.5 bg-emerald-600 mt-2"></div>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mt-6 pb-14 w-full">
-              {products.slice(0, 5).map((product, index) => (
+              {products?.slice(0, 5).map((product, index) => (
                 <ProductCard key={index} product={product} />
               ))}
             </div>

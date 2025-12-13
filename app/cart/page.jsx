@@ -12,6 +12,7 @@ import { useState, useEffect } from "react";
 const Cart = () => {
   const {
     products,
+    loading: productsLoading,
     router,
     cartItems,
     addToCart,
@@ -22,10 +23,10 @@ const Cart = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (products.length > 0) {
+    if (!productsLoading && products) {
       setLoading(false);
     }
-  }, [products]);
+  }, [products, productsLoading]);
 
   return (
     <>

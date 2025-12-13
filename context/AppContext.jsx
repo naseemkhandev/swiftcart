@@ -19,22 +19,28 @@ export const AppContextProvider = (props) => {
 
   const { getToken } = useAuth();
 
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState(false);
   const [isSeller, setIsSeller] = useState(false);
   const [cartItems, setCartItems] = useState({});
 
   const fetchProductData = async () => {
     try {
+      setLoading(true);
       const { data } = await axios.get("/api/product/list");
 
       if (data.success) {
         setProducts(data.products);
       } else {
         toast.error(data.message);
+        setProducts([]);
       }
     } catch (error) {
       toast.error(error.message);
+      setProducts([]);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -175,6 +181,7 @@ export const AppContextProvider = (props) => {
     userData,
     fetchUserData,
     products,
+    loading,
     fetchProductData,
     cartItems,
     setCartItems,
