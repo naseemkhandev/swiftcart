@@ -17,7 +17,7 @@ const OrderSummary = () => {
   } = useAppContext();
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-
+  const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [userAddresses, setUserAddresses] = useState([]);
 
   const fetchUserAddresses = async () => {
@@ -63,6 +63,8 @@ const OrderSummary = () => {
         return toast.error("Cart is empty");
       }
 
+      setIsPlacingOrder(true);
+
       console.log("Sending order with:", {
         address: selectedAddress._id,
         items: cartItemsArray,
@@ -71,6 +73,7 @@ const OrderSummary = () => {
       const token = await getToken();
       if (!token) {
         console.error("No auth token found");
+        setIsPlacingOrder(false);
         return toast.error("Authentication error. Please sign in again.");
       }
 
@@ -95,6 +98,7 @@ const OrderSummary = () => {
         router.push("/order-placed");
       } else {
         toast.error(data.message || "Failed to create order");
+        setIsPlacingOrder(false);
       }
     } catch (error) {
       console.error("Order creation failed:", {
@@ -106,6 +110,8 @@ const OrderSummary = () => {
         error.response?.data?.message ||
           "Failed to place order. Please try again."
       );
+    } finally {
+      setIsPlacingOrder(false);
     }
   };
 
@@ -224,12 +230,21 @@ const OrderSummary = () => {
         </div>
       </div>
 
-      <button
-        onClick={createOrder}
-        className="w-full bg-emerald-600 text-white py-3 mt-5 hover:bg-emerald-700"
-      >
-        Place Order
-      </button>
+      <div className="flex flex-col gap-3 mt-5">
+        <button
+          onClick={() => router.push("/checkout")}
+          className="w-full bg-emerald-600 text-white py-3 hover:bg-emerald-700 transition-colors"
+        >
+          Proceed to Checkout
+        </button>
+        <button
+          onClick={createOrder}
+          disabled={isPlacingOrder}
+          className="w-full bg-gray-700 text-white py-3 hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+        >
+          {isPlacingOrder ? "Placing Order..." : "Quick Order (COD)"}
+        </button>
+      </div>
     </div>
   );
 };

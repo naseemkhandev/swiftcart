@@ -1,13 +1,12 @@
 "use client";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import OrderSummary from "@/components/OrderSummary";
 import CartSkeleton from "@/components/skeleton/CartSkeleton";
 import { useAppContext } from "@/context/AppContext";
 import { HandbagIcon, MinusIcon, PlusIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const Cart = () => {
   const {
@@ -18,6 +17,7 @@ const Cart = () => {
     addToCart,
     updateCartQuantity,
     getCartCount,
+    getCartAmount,
   } = useAppContext();
 
   const [loading, setLoading] = useState(true);
@@ -53,9 +53,9 @@ const Cart = () => {
               </Link>
             </div>
           ) : (
-            <>
+            <div className="flex flex-col w-full">
               <div className="flex-1">
-                <div className="flex items-center justify-between mb-8 border-b border-gray-500/30 pb-6">
+                <div className="flex items-center justify-between mb-8 border-b pb-6">
                   <p className="text-2xl md:text-3xl text-gray-500">
                     Your{" "}
                     <span className="font-medium text-emerald-600">Cart</span>
@@ -67,9 +67,9 @@ const Cart = () => {
 
                 <div className="overflow-x-auto">
                   <table className="min-w-full table-auto">
-                    <thead className="text-left">
+                    <thead className="text-left border-b">
                       <tr>
-                        <th className="text-nowrap pb-6 md:px-4 px-1 text-gray-600 font-medium">
+                        <th className="text-nowrap pb-6 text-gray-600 font-medium">
                           Product Details
                         </th>
                         <th className="pb-6 md:px-4 px-1 text-gray-600 font-medium">
@@ -78,7 +78,7 @@ const Cart = () => {
                         <th className="pb-6 md:px-4 px-1 text-gray-600 font-medium">
                           Quantity
                         </th>
-                        <th className="pb-6 md:px-4 px-1 text-gray-600 font-medium">
+                        <th className="pb-6 text-right text-gray-600 font-medium">
                           Subtotal
                         </th>
                       </tr>
@@ -92,8 +92,8 @@ const Cart = () => {
                         if (!product || cartItems[itemId] <= 0) return null;
 
                         return (
-                          <tr key={itemId}>
-                            <td className="flex items-center gap-4 py-4 md:px-4 px-1">
+                          <tr key={itemId} className="border-b">
+                            <td className="flex items-center gap-4 py-4">
                               <div>
                                 <div className="rounded-lg overflow-hidden bg-gray-500/10 p-2">
                                   <Image
@@ -126,7 +126,7 @@ const Cart = () => {
                               </div>
                             </td>
                             <td className="py-4 md:px-4 px-1 text-gray-600">
-                              ${product.offerPrice}
+                              ${product?.offerPrice}
                             </td>
                             <td className="py-4 md:px-4 px-1">
                               <div className="flex items-center md:gap-2 gap-1">
@@ -156,11 +156,11 @@ const Cart = () => {
                                 </button>
                               </div>
                             </td>
-                            <td className="py-4 md:px-4 px-1 text-gray-600">
+                            <td className="py-4 text-right text-gray-600">
                               $
-                              {(product.offerPrice * cartItems[itemId]).toFixed(
-                                2
-                              )}
+                              {(
+                                product?.offerPrice * cartItems[itemId]
+                              ).toFixed(2)}
                             </td>
                           </tr>
                         );
@@ -169,8 +169,44 @@ const Cart = () => {
                   </table>
                 </div>
               </div>
-              {getCartCount() > 0 && <OrderSummary />}
-            </>
+              {getCartCount() > 0 && (
+                <div className="text-base max-w-lg ml-auto w-full mt-10">
+                  <h2 className="text-2xl font-medium text-gray-700 mb-6">
+                    Order Summary
+                  </h2>
+
+                  <div className="flex justify-between items-center py-2.5 border-b">
+                    <h3 className="">Subtotal</h3>
+                    <p className="font-semibold">${getCartAmount()}</p>
+                  </div>
+
+                  <div className="flex justify-between items-center py-2.5 border-b">
+                    <h3 className="">Shipping Fee</h3>
+                    <p className="font-semibold text-emerald-600">Free</p>
+                  </div>
+
+                  <div className="flex justify-between items-center py-2.5 border-b">
+                    <h3 className="">Tax (2%)</h3>
+                    <p className="font-semibold">
+                      ${Math.floor(getCartAmount() * 0.02)}
+                    </p>
+                  </div>
+
+                  <div className="flex justify-between items-center py-2.5 text-lg">
+                    <h3 className="font-semibold">Total</h3>
+                    <p className="font-semibold">
+                      ${getCartAmount() + Math.floor(getCartAmount() * 0.02)}
+                    </p>
+                  </div>
+
+                  <Link href={"/checkout"}>
+                    <button className="py-3.5 px-10 w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm md:text-base uppercase disabled:cursor-not-allowed disabled:opacity-70 disabled:bg-gray-400 flex items-center justify-center cursor-pointer transition-colors mt-4 font-medium">
+                      Proceed to checkout
+                    </button>
+                  </Link>
+                </div>
+              )}
+            </div>
           )}
         </div>
       )}

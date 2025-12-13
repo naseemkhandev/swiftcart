@@ -45,9 +45,13 @@ import twitter_icon from "./twitter_icon.svg";
 import contact_img from "./contact_img.png";
 import upload_area from "./upload_area.png";
 import venu_watch_image from "./venu_watch_image.png";
+import cod_icon from "./cod_icon.png";
+import stripe_icon from "./stripe_icon.png";
 
 export const assets = {
   cart_icon,
+  cod_icon,
+  stripe_icon,
   add_icon,
   order_icon,
   instagram_icon,
