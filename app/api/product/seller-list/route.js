@@ -6,13 +6,13 @@ import { NextResponse } from "next/server";
 
 export async function GET(request) {
   try {
-    const { userId } = getAuth(request);
+    // const { userId } = getAuth(request);
 
-    const isSeller = authSeller(userId);
+    // const isSeller = authSeller(userId);
 
-    if (!isSeller) {
-      return NextResponse.json({ success: false, message: "not authorized" });
-    }
+    // if (!isSeller) {
+    //   return NextResponse.json({ success: false, message: "not authorized" });
+    // }
 
     await connectDB();
 

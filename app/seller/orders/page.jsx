@@ -36,10 +36,9 @@ const Orders = () => {
   };
 
   useEffect(() => {
-    if (user) {
-      fetchSellerOrders();
-    }
-  }, [user]);
+    // if (user) {
+    fetchSellerOrders();
+  }, []);
 
   return (
     <div className="flex-1 grow overflow-auto flex flex-col justify-between text-sm">

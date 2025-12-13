@@ -16,7 +16,7 @@ const ProductListSkeleton = () => {
                 Category
               </th>
               <th className="px-4 py-3 font-medium truncate">Price</th>
-              <th className="px-4 py-3 font-medium truncate max-sm:hidden">
+              <th className="px-4 py-3 font-medium truncate text-right max-sm:hidden">
                 Action
               </th>
             </tr>
@@ -46,7 +46,10 @@ const ProductListSkeleton = () => {
                   </div>
                 </td>
                 <td className="px-4 py-3 max-sm:hidden">
-                  <div className="h-9 bg-gray-200 rounded-md w-20 animate-pulse"></div>
+                  <div className="flex items-center justify-end gap-1">
+                    <div className="h-9 bg-gray-200 rounded-md w-20 animate-pulse"></div>
+                    <div className="h-9 bg-gray-200 rounded-md w-9 animate-pulse"></div>
+                  </div>
                 </td>
               </tr>
             ))}

@@ -75,7 +75,7 @@ const Navbar = () => {
                 </span>
               )}
             </Link>
-            <UserButton manageUserProfile={false}>
+            <UserButton>
               <UserButton.MenuItems>
                 {isSeller && (
                   <UserButton.Action

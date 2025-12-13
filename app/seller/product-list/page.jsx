@@ -36,10 +36,8 @@ const ProductList = () => {
   };
 
   useEffect(() => {
-    if (user) {
-      fetchSellerProduct();
-    }
-  }, [user]);
+    fetchSellerProduct();
+  }, []);
 
   const handleDelete = async (productId) => {
     if (

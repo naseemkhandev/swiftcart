@@ -3,6 +3,7 @@ import "./globals.css";
 import { AppContextProvider } from "@/context/AppContext";
 import { Toaster } from "react-hot-toast";
 import { ClerkProvider } from "@clerk/nextjs";
+import ClerkAutofill from "@/components/ClerkAutofill";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
       <html lang="en">
         <body className={`${figtree.className} antialiased text-gray-700`}>
           <Toaster />
+          <ClerkAutofill />
           <AppContextProvider>{children}</AppContextProvider>
         </body>
       </html>
