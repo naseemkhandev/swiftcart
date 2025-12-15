@@ -48,7 +48,7 @@ export async function POST(request) {
       date: Date.now(),
       status: "Order Placed",
       paymentMethod: paymentMethod || "COD",
-      payment: paymentMethod === "COD" ? false : false, // false until payment is received
+      payment: paymentMethod === "COD" ? false : true,
     });
 
     // Clear user's cart

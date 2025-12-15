@@ -99,16 +99,32 @@ const Orders = () => {
                 </p>
                 <div>
                   <p className="flex flex-col">
-                    <span>Method : COD</span>
+                    <span>
+                      Method :{" "}
+                      <span
+                        className={
+                          order.paymentMethod === "COD"
+                            ? "text-blue-600 font-semibold"
+                            : "text-purple-600 font-semibold"
+                        }
+                      >
+                        {order.paymentMethod}
+                      </span>
+                    </span>
                     <span>
                       Date : {new Date(order.date).toLocaleDateString()}
                     </span>
-                    <span
-                      className={
-                        order.payment ? "text-green-600" : "text-red-600"
-                      }
-                    >
-                      Payment : {order.payment ? "Completed" : "Pending"}
+                    <span>
+                      Payment :{" "}
+                      <span
+                        className={
+                          order.payment
+                            ? "text-green-600 font-semibold"
+                            : "text-red-600 font-semibold"
+                        }
+                      >
+                        {order.payment ? "Completed" : "Pending"}
+                      </span>
                     </span>
                   </p>
                 </div>

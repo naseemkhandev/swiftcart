@@ -50,6 +50,12 @@ const PaymentDetails = () => {
   }, []);
 
   const fetchSavedAddress = async () => {
+    if (!user) {
+      toast.error("Please login to continue.");
+      setIsLoadingAddress(false);
+      return;
+    }
+
     try {
       const token = await getToken();
       const { data } = await axios.get("/api/user/get-address", {
@@ -117,6 +123,11 @@ const PaymentDetails = () => {
 
   const handlePlaceOrder = async () => {
     if (!validateForm()) return;
+    if (!user) {
+      toast.error("Please login to continue.");
+      setIsLoadingAddress(false);
+      return;
+    }
 
     if (
       Object.keys(cartItems).filter((key) => cartItems[key] > 0).length === 0
@@ -175,8 +186,30 @@ const PaymentDetails = () => {
           toast.error(data.message || "Failed to place order");
         }
       } else if (formData.paymentMethod === "stripe") {
-        // Handle Stripe payment
-        toast.error("Stripe payment is not yet implemented");
+        try {
+          const { data } = await axios.post(
+            "/api/order/stripe",
+            {
+              address: addressData,
+              items: orderItems,
+            },
+            {
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+            }
+          );
+
+          if (data.success) {
+            toast.success("Redirecting to Stripe...");
+            // Redirect to Stripe checkout
+            window.location.href = data.sessionUrl;
+          } else {
+            toast.error(data.message || "Failed to initiate Stripe payment");
+          }
+        } catch (error) {
+          toast.error(error.message || "Stripe payment failed");
+        }
       }
     } catch (error) {
       console.error("Error placing order:", error);
