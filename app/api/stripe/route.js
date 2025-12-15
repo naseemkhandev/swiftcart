@@ -27,7 +27,6 @@ export async function POST(request) {
       if (isPaid) {
         await Order.findByIdAndUpdate(orderId, { payment: true });
         await User.findByIdAndUpdate(userId, { $set: { cartItems: {} } });
-        k;
       } else {
         await Order.findByIdAndDelete(orderId);
       }
