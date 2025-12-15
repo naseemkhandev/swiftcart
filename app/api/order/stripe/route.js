@@ -4,9 +4,7 @@ import Product from "@/models/Product";
 import User from "@/models/User";
 import Order from "@/models/Order";
 import connectDB from "@/config/db";
-import Stripe from "stripe";
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+import stripe from "@/config/stripe";
 
 export async function POST(request) {
   try {
@@ -60,7 +58,7 @@ export async function POST(request) {
       date: Date.now(),
       status: "Order Placed",
       paymentMethod: "Stripe",
-      payment: true,
+      payment: false,
     });
 
     // create line items for stripe
@@ -86,13 +84,6 @@ export async function POST(request) {
     });
 
     const sessionUrl = session.url;
-
-    // Clear user's cart
-    const user = await User.findById(userId);
-    if (user) {
-      user.cartItems = {};
-      await user.save();
-    }
 
     return NextResponse.json({
       success: true,
