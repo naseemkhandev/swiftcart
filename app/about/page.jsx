@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/app/public-metadata";
 import { assets } from "@/assets/assets";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -130,3 +131,9 @@ const AboutPage = () => {
 };
 
 export default AboutPage;
+
+export const metadata = publicMetadata(
+  "/about",
+  "About the SwiftCart store",
+  "Learn about the SwiftCart shopping experience and the store’s approach to product selection and service.",
+);

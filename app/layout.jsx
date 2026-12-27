@@ -11,6 +11,7 @@ const figtree = Figtree({
 });
 
 export const metadata = {
+  robots: { index: false },
   title: "SwiftCart - Naseem Khan",
   description:
     "An e-commerce platform built with Next.js, Tailwind CSS, and Clerk for authentication.",

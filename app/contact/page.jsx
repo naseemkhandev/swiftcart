@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/app/public-metadata";
 import { assets } from "@/assets/assets";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -97,3 +98,9 @@ const ContactUs = () => {
 };
 
 export default ContactUs;
+
+export const metadata = publicMetadata(
+  "/contact",
+  "Contact SwiftCart",
+  "Find SwiftCart store contact information and explore the customer enquiry options in this shopping demo.",
+);

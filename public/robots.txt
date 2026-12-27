@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://swiftcart.naseemkhan.dev/sitemap.xml
