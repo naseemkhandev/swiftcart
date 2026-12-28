@@ -21,7 +21,7 @@ importers:
         specifier: ^2.7.0
         version: 2.8.0
       inngest:
-        specifier: ^3.44.1
+        specifier: ^3.47.0
         version: 3.47.0(@opentelemetry/core@2.2.0(@opentelemetry/api@1.9.0))(next@15.5.31(@opentelemetry/api@1.9.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(supports-color@7.2.0)(typescript@5.9.3)(zod@4.1.13)
       lucide-react:
         specifier: ^0.561.0
